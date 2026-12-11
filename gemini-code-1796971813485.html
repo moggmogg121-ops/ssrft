@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOYA | متجر جويا</title>
+<style>
+:root{--gold:#d7ad55;--gold2:#f2d58c;--bg:#0d0d0f;--panel:#171719;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101012ee;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:var(--gold)}.logo span{color:#fff}
+.nav button,.primary{border:0;border-radius:10px;background:linear-gradient(135deg,var(--gold2),#b88932);color:#17120a;font-weight:800;padding:12px 18px;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:36px 22px 70px}
+.hero{text-align:center;padding:52px 12px 34px}.hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 12px}.hero h1 b{color:var(--gold)}.hero p{color:var(--muted);font-size:16px}
+.search-wrap{max-width:620px;margin:28px auto 0;position:relative}.search-wrap input{width:100%;padding:17px 50px 17px 18px;border-radius:14px;border:1px solid #3c3528;background:#18181b;color:white;font-size:16px;outline:none}.search-wrap input:focus{border-color:var(--gold)}.search-icon{position:absolute;right:18px;top:14px;font-size:21px;color:var(--gold)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0}.section-head h2{margin:0;font-size:24px}.count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#c49a4a88}
+.photo{height:205px;background:#242426;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:46px;color:#65522c}
+.info{padding:16px}.info h3{margin:0 0 8px;font-size:18px}.desc{color:var(--muted);font-size:13px;line-height:1.7;min-height:40px}.price{color:var(--gold2);font-size:18px;font-weight:800;margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted);border:1px dashed #51452e;border-radius:16px}
+footer{text-align:center;color:#777;padding:26px;border-top:1px solid #ffffff12}
+dialog{border:1px solid #5a492b;border-radius:18px;background:#171719;color:#fff;width:min(520px,calc(100% - 28px));padding:0;box-shadow:0 25px 90px #000b}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #ffffff15}.modal-head h2{margin:0;color:var(--gold)}.close{background:none;border:0;color:#ddd;font-size:25px;cursor:pointer}
+form{padding:22px;display:grid;gap:13px}label{font-size:14px;color:#ddd}form input,form textarea{width:100%;margin-top:7px;padding:12px;border-radius:9px;border:1px solid #45403a;background:#101012;color:#fff;font:inherit}form textarea{min-height:82px;resize:vertical}.file-note{font-size:12px;color:var(--muted);margin-top:-5px}.actions{display:flex;gap:10px;margin-top:5px}.secondary{background:#333;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+@media(max-width:560px){.nav{padding:14px}.logo{font-size:24px}.nav button{padding:10px 12px}main{padding:20px 14px 50px}.hero{padding-top:35px}}
+
+/* شريط تمرير ذهبي للتحكم بالصعود والنزول */
+#joya-scroll-track{
+  position:fixed;top:14px;bottom:14px;left:8px;width:12px;
+  z-index:20;background:#29251d;border:1px solid #5a4828;
+  border-radius:20px;cursor:pointer;touch-action:none;
+}
+#joya-scroll-thumb{
+  position:absolute;top:0;left:1px;width:8px;min-height:38px;
+  border-radius:20px;background:linear-gradient(180deg,#f2d58c,#b88932);
+  box-shadow:0 0 10px #d7ad5544;cursor:grab;touch-action:none;
+}
+#joya-scroll-thumb:active{cursor:grabbing}
+@media(max-width:560px){#joya-scroll-track{left:3px;width:10px}#joya-scroll-thumb{width:6px}}
+
+#admin-login{
+ position:fixed;inset:0;z-index:100;background:#0d0d0ff5;
+ display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.login-box{width:min(420px,100%);background:#171719;border:1px solid #806331;
+ border-radius:18px;padding:28px;box-shadow:0 25px 90px #000b;text-align:center}
+.login-logo{font-size:30px;font-weight:900;letter-spacing:3px;color:#d7ad55;margin-bottom:8px}
+.login-box h2{margin:8px 0;color:#fff}
+.login-box p{color:#aaa;font-size:13px;line-height:1.7}
+.login-box input{width:100%;padding:13px;margin:12px 0;border-radius:10px;
+ border:1px solid #51452e;background:#101012;color:#fff;font-size:16px}
+.login-error{color:#ff8585;min-height:22px;font-size:13px}
+.guest-divider{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:#777;font-size:12px}
+.guest-divider::before,.guest-divider::after{content:"";flex:1;height:1px;background:#ffffff18}
+.guest-btn{width:100%;background:#23211d;color:#f2d58c;border:1px solid #6b5732;
+ border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.guest-btn:hover{background:#2e2a23;border-color:#d7ad55}
+#logoutBtn,#guestLoginBtn{background:#34302a;color:#f2d58c;border:1px solid #6b5732;
+ border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:700}
+.admin-only,.guest-only{display:none}
+</style>
+</head>
+<body>
+
+<div id="admin-login">
+ <div class="login-box">
+  <div class="login-logo">JOYA</div>
+  <h2 id="login-title">دخول المدير</h2>
+  <p id="login-description">أدخل كلمة مرور المدير للوصول إلى أدوات إدارة المنتجات.</p>
+  <form id="login-form" style="padding:0;gap:4px">
+   <input id="admin-password" type="password" autocomplete="current-password" placeholder="كلمة مرور المدير" required>
+   <div class="login-error" id="login-error"></div>
+   <button class="primary" type="submit" style="width:100%">دخول المدير</button>
+  </form>
+  <div class="guest-divider">أو</div>
+  <button type="button" id="enterGuestBtn" class="guest-btn">تصفح المتجر كزائر (بدون تسجيل دخول)</button>
+  <p style="font-size:11px;margin-top:14px">وضع تجريبي محلي — راجع ملاحظة الأمان أسفل الصفحة.</p>
+ </div>
+</div>
+
+<div id="joya-scroll-track" aria-label="شريط التمرير" role="scrollbar"
+     aria-controls="page-content" aria-orientation="vertical"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+  <div id="joya-scroll-thumb"></div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">JO<span>YA</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="guestLoginBtn" class="guest-only">دخول المدير</button>
+      <button id="logoutBtn" class="admin-only">تسجيل الخروج</button>
+      <button id="openAdd" class="admin-only">＋ إضافة منتج</button>
+    </div>
+  </div>
+</header>
+
+<main id="page-content">
+<section class="hero">
+<h1>اكتشف منتجات <b>JOYA</b></h1>
+<p>اختَر ما يناسبك، وابحث بسهولة بين منتجات متجرنا.</p>
+<div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="ابحث عن منتج بالاسم أو الوصف..." aria-label="البحث عن المنتجات"></div>
+</section>
+<div class="section-head"><h2>منتجاتنا</h2><span class="count" id="count">0 منتج</span></div>
+<section class="grid" id="products"></section>
+</main>
+<footer>© 2026 JOYA — جميع الحقوق محفوظة<br><small style="color:#777">تنبيه: تسجيل الدخول الحالي محلي وتجريبي لهذا المتصفح فقط، وليس حماية آمنة لمتجر منشور على الإنترنت.</small></footer>
+
+<dialog id="addDialog">
+<div class="modal-head"><h2>إضافة منتج جديد</h2><button class="close" id="closeAdd" aria-label="إغلاق">×</button></div>
+<form id="productForm">
+<label>اسم المنتج<input id="name" required maxlength="70" placeholder="مثال: ساعة أنيقة"></label>
+<label>السعر (ر.ع)<input id="price" required type="number" min="0" step="0.001" placeholder="0.000"></label>
+<label>وصف المنتج<textarea id="description" maxlength="300" placeholder="اكتب تفاصيل المنتج..."></textarea></label>
+<label>صورة المنتج<input id="image" type="file" accept="image/*"></label>
+<div class="file-note">اختر صورة من جهازك (اختياري).</div>
+<div class="actions"><button class="primary" type="submit">حفظ المنتج</button><button class="secondary" type="button" id="cancelAdd">إلغاء</button></div>
+</form>
+</dialog>
+
+<script>
+const STORE_KEY='joya_products_v1';
+const SESSION_KEY='joya_admin_session';
+const ADMIN_PASS='moggmogg999';
+let products=[];
+try{products=JSON.parse(localStorage.getItem(STORE_KEY)||'[]')}catch{products=[]}
+
+const grid=document.getElementById('products'), search=document.getElementById('search'), dialog=document.getElementById('addDialog');
+
+function isAdminActive(){
+  return sessionStorage.getItem(SESSION_KEY)==='active';
+}
+
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(products))}catch{alert('مساحة التخزين ممتلئة. جرّب صورة أصغر.');}}
+
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const filtered=products.filter(p=>(p.name+' '+p.description).toLowerCase().includes(term));
+ document.getElementById('count').textContent=filtered.length+' منتج';
+ grid.innerHTML='';
+ if(!filtered.length){
+   const emptyMsg = term
+     ? 'لا توجد منتجات تطابق بحثك.'
+     : (isAdminActive() ? 'لا توجد منتجات حتى الآن. اضغط «إضافة منتج» لبدء متجرك.' : 'لا توجد منتجات معروضة حالياً.');
+   grid.innerHTML='<div class="empty">'+emptyMsg+'</div>';
+   return;
+ }
+ filtered.forEach(p=>{
+  const card=document.createElement('article');card.className='card';
+  const photo=document.createElement('div');photo.className='photo';
+  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;photo.append(img)}else{const ph=document.createElement('span');ph.className='placeholder';ph.textContent='◇';photo.append(ph)}
+  const info=document.createElement('div');info.className='info';
+  const title=document.createElement('h3');title.textContent=p.name;
+  const desc=document.createElement('div');desc.className='desc';desc.textContent=p.description||'';
+  const price=document.createElement('div');price.className='price';price.textContent=Number(p.price).toFixed(3)+' ر.ع';
+  info.append(title,desc,price);card.append(photo,info);grid.append(card);
+ });
+}
+
+function close(){dialog.close()}
+document.getElementById('openAdd').onclick=()=>{
+  if(!isAdminActive()) return;
+  dialog.showModal();
+};
+document.getElementById('closeAdd').onclick=close;
+document.getElementById('cancelAdd').onclick=close;
+search.addEventListener('input',render);
+
+document.getElementById('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!isAdminActive()){ close(); return; }
+ const file=document.getElementById('image').files[0];
+ const add=image=>{
+  products.unshift({id:Date.now(),name:document.getElementById('name').value.trim(),price:document.getElementById('price').value,description:document.getElementById('description').value.trim(),image:image||''});
+  save();render();e.target.reset();close();
+ };
+ if(file){if(file.size>1.5*1024*1024){alert('حجم الصورة كبير. اختر صورة أقل من 1.5 ميغابايت.');return}
+  const reader=new FileReader();reader.onload=()=>add(reader.result);reader.readAsDataURL(file);
+ }else add('');
+});
+
+// تفعيل تسجيل دخول المدير أو التصفح كزائر
+(() => {
+  const layer = document.getElementById('admin-login');
+  const form = document.getElementById('login-form');
+  const input = document.getElementById('admin-password');
+  const error = document.getElementById('login-error');
+  const addButton = document.getElementById('openAdd');
+  const logoutButton = document.getElementById('logoutBtn');
+  const enterGuestBtn = document.getElementById('enterGuestBtn');
+  const guestLoginBtn = document.getElementById('guestLoginBtn');
+
+  // الأوضاع: 'admin' | 'guest' | 'login'
+  function setMode(mode) {
+    layer.style.display = (mode === 'login') ? 'flex' : 'none';
+    addButton.style.display = (mode === 'admin') ? 'inline-block' : 'none';
+    logoutButton.style.display = (mode === 'admin') ? 'inline-block' : 'none';
+    guestLoginBtn.style.display = (mode === 'guest') ? 'inline-block' : 'none';
+    if (mode !== 'admin' && dialog.open) dialog.close();
+    if (mode === 'login') input.focus();
+    render();
+  }
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    error.textContent = '';
+    if (input.value !== ADMIN_PASS) {
+      error.textContent = 'كلمة المرور غير صحيحة. حاول مرة أخرى.';
+      input.select();
+      return;
+    }
+    sessionStorage.setItem(SESSION_KEY, 'active');
+    input.value = '';
+    setMode('admin');
+  });
+
+  // الدخول كزائر بدون صلاحيات إضافة أو تعديل
+  enterGuestBtn.addEventListener('click', function() {
+    sessionStorage.setItem(SESSION_KEY, 'guest');
+    error.textContent = '';
+    input.value = '';
+    setMode('guest');
+  });
+
+  // زر في الأعلى للزائر إذا أراد الانتقال لتسجيل دخول المدير
+  guestLoginBtn.addEventListener('click', function() {
+    sessionStorage.removeItem(SESSION_KEY);
+    setMode('login');
+  });
+
+  logoutButton.addEventListener('click', function() {
+    sessionStorage.removeItem(SESSION_KEY);
+    setMode('login');
+  });
+
+  const currentSession = sessionStorage.getItem(SESSION_KEY);
+  if (currentSession === 'active') setMode('admin');
+  else if (currentSession === 'guest') setMode('guest');
+  else setMode('login');
+})();
+
+// تحكم مخصص بالصعود والنزول عبر شريط التمرير الذهبي
+(() => {
+  const track = document.getElementById('joya-scroll-track');
+  const thumb = document.getElementById('joya-scroll-thumb');
+  if (!track || !thumb) return;
+  let dragging = false, startY = 0, startTop = 0;
+
+  function metrics() {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const trackHeight = track.clientHeight;
+    const thumbHeight = Math.max(38, trackHeight * innerHeight / Math.max(document.documentElement.scrollHeight, innerHeight));
+    thumb.style.height = Math.min(trackHeight, thumbHeight) + 'px';
+    const maxTop = Math.max(0, trackHeight - thumb.offsetHeight);
+    const top = maxScroll ? (scrollY / maxScroll) * maxTop : 0;
+    thumb.style.top = top + 'px';
+    track.setAttribute('aria-valuenow', String(maxScroll ? Math.round(scrollY / maxScroll * 100) : 0));
+  }
+  function scrollFromPointer(clientY) {
+    const rect = track.getBoundingClientRect();
+    const maxTop = Math.max(0, track.clientHeight - thumb.offsetHeight);
+    const top = Math.max(0, Math.min(maxTop, clientY - rect.top - thumb.offsetHeight / 2));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    scrollTo({top: maxTop ? top / maxTop * maxScroll : 0, behavior: 'auto'});
+  }
+  track.addEventListener('pointerdown', e => {
+    if (e.target === thumb) {
+      dragging = true; startY = e.clientY; startTop = thumb.offsetTop;
+      thumb.setPointerCapture(e.pointerId);
+    } else {
+      scrollFromPointer(e.clientY);
+    }
+    e.preventDefault();
+  });
+  thumb.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const maxTop = Math.max(0, track.clientHeight - thumb.offsetHeight);
+    const top = Math.max(0, Math.min(maxTop, startTop + e.clientY - startY));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    scrollTo({top: maxTop ? top / maxTop * maxScroll : 0, behavior: 'auto'});
+  });
+  thumb.addEventListener('pointerup', () => dragging = false);
+  thumb.addEventListener('pointercancel', () => dragging = false);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { scrollBy({top: innerHeight * .8, behavior:'smooth'}); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { scrollBy({top: -innerHeight * .8, behavior:'smooth'}); e.preventDefault(); }
+    if (e.key === 'Home') { scrollTo({top:0,behavior:'smooth'}); e.preventDefault(); }
+    if (e.key === 'End') { scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}); e.preventDefault(); }
+  });
+  addEventListener('scroll', metrics, {passive:true});
+  addEventListener('resize', metrics);
+  new ResizeObserver(metrics).observe(document.body);
+  metrics();
+})();
+</script>
+</body>
+</html>
